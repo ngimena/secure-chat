@@ -1,51 +1,51 @@
 Secure Chat Application
 
-Troy Lopez, Nick Gimena
+Authors: Troy Lopez, Nick Gimena
 
 
-FILES
+**FILES**
 
-client.py - chat client
+client.py - Chat client
 
-server.py - relay server
+server.py - Relay server
 
-crypto_utils.py - encryption, decryption and key functions
-
-
-SETUP
-
-python3 -m venv venv
-
-source venv/bin/activate
-
-pip install -r requirements.txt
-
-Run "source venv/bin/activate" in every new terminal.
+crypto_utils.py - Contains the encryption, decryption, and key functions
 
 
-RUN
+**SETUP**
 
-Start the server: python server.py
+1. python3 -m venv venv
 
-In three more terminals run: python client.py
+2. source venv/bin/activate
 
-Log in as alice, bob and carol. Pick any password and use the same one next time.
+3. pip install -r requirements.txt
 
-Send a message by typing name: message (for example bob: hello)
+4. Run "source venv/bin/activate" in every new terminal.
 
 
-ATTACK DEMO
+**RUN**
 
-Start the server with: python server.py --malicious
+1. Start the server: python server.py
 
-Type one of these commands in the server terminal, then send a message from Alice to Bob.
+2. In three more terminals run: python client.py
 
-flip - changes one byte of the ciphertext, Bob rejects it
+3. Log in as alice, bob and carol. Pick any password and use the same one next time.
 
-num - changes the message number, Bob rejects it
+4. Send a message by typing "name: message" (for example bob: hello)
 
-to carol - changes the recipient in the header, Bob rejects it
 
-redirect carol - sends Bob's message to Carol, Carol rejects it
+**ATTACK DEMO**
 
-replay - resends the last message, Bob rejects it as a replay
+1. Start the server with: python server.py --malicious
+
+2. Type one of these commands in the server terminal, then send a message from Alice to Bob.
+
+   flip - changes one byte of the ciphertext, Bob rejects it
+
+   num - changes the message number, Bob rejects it
+
+   to carol - changes the recipient in the header, Bob rejects it
+
+   redirect carol - sends Bob's message to Carol, Carol rejects it
+
+   replay - resends the last message, Bob rejects it as a replay
